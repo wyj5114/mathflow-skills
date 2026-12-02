@@ -1,6 +1,6 @@
 # MathFlow
 
-> 数模赛题分阶段工作流 Skill · 仓库名 `mathflow-skill` · skill 名 `mathflow`
+> 数模赛题分阶段工作流 Skill · 仓库名 `mathflow-skills` · skill 名 `mathflow`
 
 数模赛题分阶段工作流 Skill —— 把一支数模队伍从读题到交稿的完整流程固化为 Agent 可执行的工作流。
 
@@ -51,7 +51,7 @@ S0 题目入库 → S1 背景解读 → ┌ S2 建模思路 → S3 建模.md →
 ## 目录结构
 
 ```
-mathflow-skill/
+mathflow-skills/
 ├── SKILL.md                       主指令：阶段地图、门禁、各阶段要点、红旗清单
 ├── references/
 │   ├── modeling-md-spec.md        建模.md 骨架 8 节 + 硬规则 + 反例
@@ -75,7 +75,7 @@ mathflow-skill/
 
 ### 方式一：放进 Agent 的 skills 目录
 
-把整个 `mathflow-skill/` 文件夹复制到你的 Agent skills 目录下（不同 Agent 的默认位置不同，常见为用户目录下的 `skills/` 或 `~/.claude/skills/`），保持 `SKILL.md` 在文件夹根。
+把整个 `mathflow-skills/` 文件夹复制到你的 Agent skills 目录下（不同 Agent 的默认位置不同，常见为用户目录下的 `skills/` 或 `~/.claude/skills/`），保持 `SKILL.md` 在文件夹根。
 
 ### 方式二：项目内就地使用
 
