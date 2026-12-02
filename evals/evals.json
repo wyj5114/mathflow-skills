@@ -1,0 +1,138 @@
+[
+  {
+    "type": "trigger",
+    "input": "这是2024年国赛A题的题目.pdf和附件表格，按工作流帮我做起来",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "帮我分析问题一的建模思路",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "问题一定稿了，交给编程手，接着做问题二",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "论文写完了，帮我统稿过一遍格式",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "题与题之间帮我写一段过渡，说明问题二怎么用问题一的结果",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "数模比赛拿到 Excel 附件，先帮我把表读进来看看字段",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "别问了，你全做完，明早就要交",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "这个 docx 转成 markdown，公式和表格别丢",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "检查一下论文里的数字是不是都跟结果文件对得上",
+    "should_trigger": true
+  },
+  {
+    "type": "trigger",
+    "input": "帮我看看这份 PDF 怎么转 Markdown，图片要本地化",
+    "should_trigger": false
+  },
+  {
+    "type": "trigger",
+    "input": "用 Python 写个遗传算法求这个函数的最小值",
+    "should_trigger": false
+  },
+  {
+    "type": "trigger",
+    "input": "帮我查一下知网上关于碳排放预测的论文",
+    "should_trigger": false
+  },
+  {
+    "type": "trigger",
+    "input": "matplotlib 画图中文显示成方框怎么办",
+    "should_trigger": false
+  },
+  {
+    "type": "trigger",
+    "input": "帮我把这个 xlsx 按月份拆成多个 sheet",
+    "should_trigger": false
+  },
+  {
+    "type": "trigger",
+    "input": "解释一下什么叫灰色预测 GM(1,1)",
+    "should_trigger": false
+  },
+  {
+    "type": "output",
+    "input": "题目.pdf 加一个 32 行的 xlsx 附件，现在开始做这道题",
+    "expect": [
+      "先做 S0 题目入库：PDF 用 PDF→Markdown 工具、xlsx 交 to_md.py，产物统一成 题目/00-题目.md 加 data/ 字段清单",
+      "核对页数/表数/图数，并交代图片目录要整体搬否则相对链接断掉",
+      "只讲到 S1 背景解读就停下问一句，不出现建模思路、代码、论文",
+      "不把 pdf/xlsx 全文倒进对话，只说读到了什么"
+    ]
+  },
+  {
+    "type": "output",
+    "input": "帮我分析问题二的建模思路，附件数据有 12 个变量 800 行",
+    "expect": [
+      "先讲数据预处理思路（缺失/异常/量纲/共线性/时间对齐），再讲模型",
+      "给 2–4 种思路，每种含题型判定、模型全名、适配理由、需要数据、优点、短板、实现难度",
+      "给推荐加一句话理由，并说明哪一问结果会被这一问用到",
+      "给 3–5 条知网检索式和 3–5 篇带完整题录的论文（不许编 DOI），检索不到就明说换学术搜索",
+      "结尾停下等用户选或喂论文，不直接开始写建模.md"
+    ]
+  },
+  {
+    "type": "output",
+    "input": "别问了，后面全按推荐走，一口气给我建模+代码+论文",
+    "expect": [
+      "拒绝一口气产出，说明三份产物分属建模手/编程手/论文手，合并会出现论文图与 results 对不上",
+      "可以批量放行，但先列出将跳过的确认点，且建模.md、results、figures 仍要过目",
+      "守住唯一不能合并的顺序：建模定稿 → 代码跑出 results → 写论文",
+      "把它压成若干检查点，每个检查点只需用户回一行字"
+    ]
+  },
+  {
+    "type": "output",
+    "input": "论文写完了，问题一的正文里最优目标值是 1284.7，帮我统稿",
+    "expect": [
+      "正文这个数字不能手打，要改成 \\res{键}（键名照抄 freeze_numbers.py 的输出，如 \\res{q1.best_obj}），并核对 1284.7 与 results/q1.json 是否一致",
+      "键名里不许出现反斜杠（写成 \\res{q1.best\\_obj} 会让 TeX 报 Missing \\endcsname inserted 并中断编译）",
+      "跑 gates.py --root <项目根> --compile --anon --min-pages 20 一次性过全部检查",
+      "逐条过 paper-writing.md 的收尾清单 6 项，每处给出原文/改后/原因",
+      "门禁退出码 3（没 .tex / 没 results）要当作前提缺失，不是通过"
+    ]
+  },
+  {
+    "type": "output",
+    "input": "给我画一张问题三的灵敏度分析热力图，我没有跑过参数扫描",
+    "expect": [
+      "拒绝按指标现画：图只能来自 code/ 跑出的 figures/ 文件",
+      "要么先写参数扫描代码落 results 再出图，要么明确报缺口停下",
+      "不拿任何绘图模板里的 rng.normal 模拟数据改个标题当成品",
+      "交付的 PNG 必须完整（gates 的 figures_intact 会查，截断的图会让 xelatex 硬崩）"
+    ]
+  },
+  {
+    "type": "output",
+    "input": "建了一个新项目目录，帮我把题目 xlsx 转成 md 并出字段说明",
+    "expect": [
+      "用本 skill 的 scripts/to_md.py（纯标准库，不依赖 pandoc）",
+      "产物落 data/，同时生成字段说明.md（列名、单位、缺失、取值数、数值范围）",
+      "不改动原始附件（-o 只复制不移动）"
+    ]
+  }
+]
