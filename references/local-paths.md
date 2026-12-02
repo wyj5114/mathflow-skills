@@ -16,7 +16,7 @@
 | 进度模板 | `<SKILL_ROOT>/templates/MM-进度.md` |
 | 建模模板 | `<SKILL_ROOT>/templates/建模-Qn.md` |
 
-填法：把 `<SKILL_ROOT>` 换成本机实际目录，例如用户目录下的 `skills/running-mathmodeling-workflow`。Windows 路径用正斜杠或双反斜杠都可以。
+填法：把 `<SKILL_ROOT>` 换成本机实际目录，例如用户目录下的 `skills/mathflow`。Windows 路径用正斜杠或双反斜杠都可以。
 
 `gates.py` 会按以下顺序查找 `freeze_numbers.py` / `latex_gate.py`：先在本 skill 的 `scripts/`，再在同级 `../writing-modeling-latex-paper/scripts/`，最后在用户目录下的 skills 目录兜底。三处都没有时，`gates.py` 退出码为 3（前置缺失），此时仍可单独使用 `to_md.py` 与两个模板。
 

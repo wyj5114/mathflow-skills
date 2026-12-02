@@ -1,9 +1,9 @@
 ---
-name: running-mathmodeling-workflow
+name: mathflow
 description: Use when 拿到数模赛题文件（PDF/Excel/docx）要按阶段推进——读题讲背景、逐问建模思路、找知网文献、写建模.md、交编程手出代码与图、交论文手成文；也用于 docx/xlsx/csv 转 Markdown 并出字段说明、论文数字与 results 对账、统稿过格式；用户说"帮我分析问题一的建模思路""进入下一阶段""按工作流做这道题""接着做问题二""题与题之间的过渡"时也用。
 ---
 
-# 数模赛题分阶段工作流
+# MathFlow · 数模赛题分阶段工作流
 
 ## 核心原则
 
